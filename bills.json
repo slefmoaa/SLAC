@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T03:12:41.799Z",
+  "generated": "2026-12-15T09:27:24.200Z",
   "bills": [
     {
       "state": "",
@@ -28,7 +28,7 @@
       "state_link": "https://www.congress.gov/bill/119th-congress/house-bill/2102",
       "legiscan_url": "https://www.congress.gov/bill/119th-congress/house-bill/2102",
       "final_date": null,
-      "updated": "2026-12-14T03:12:34.249Z"
+      "updated": "2026-12-15T09:27:16.103Z"
     },
     {
       "state": "MI",
@@ -56,7 +56,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5262",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5262/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:34.840Z"
+      "updated": "2026-12-15T09:27:16.867Z"
     },
     {
       "state": "MI",
@@ -84,7 +84,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5278",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5278/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:35.303Z"
+      "updated": "2026-12-15T09:27:17.365Z"
     },
     {
       "state": "MI",
@@ -112,7 +112,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5279",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5279/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:35.782Z"
+      "updated": "2026-12-15T09:27:17.856Z"
     },
     {
       "state": "MI",
@@ -140,7 +140,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5280",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5280/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:36.246Z"
+      "updated": "2026-12-15T09:27:18.364Z"
     },
     {
       "state": "MI",
@@ -168,7 +168,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5456",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5456/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:36.759Z"
+      "updated": "2026-12-15T09:27:18.863Z"
     },
     {
       "state": "MI",
@@ -196,7 +196,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5457",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5457/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:37.233Z"
+      "updated": "2026-12-15T09:27:19.356Z"
     },
     {
       "state": "PA",
@@ -224,7 +224,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/sb1209",
       "legiscan_url": "https://legiscan.com/PA/bill/SB1209/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:37.851Z"
+      "updated": "2026-12-15T09:27:20.222Z"
     },
     {
       "state": "PA",
@@ -252,7 +252,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb1918",
       "legiscan_url": "https://legiscan.com/PA/bill/HB1918/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:38.336Z"
+      "updated": "2026-12-15T09:27:20.738Z"
     },
     {
       "state": "PA",
@@ -280,7 +280,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb1177",
       "legiscan_url": "https://legiscan.com/PA/bill/HB1177/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:38.776Z"
+      "updated": "2026-12-15T09:27:21.249Z"
     },
     {
       "state": "PA",
@@ -307,7 +307,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb2439",
       "legiscan_url": "https://legiscan.com/PA/bill/HB2439/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:39.241Z"
+      "updated": "2026-12-15T09:27:21.739Z"
     },
     {
       "state": "PA",
@@ -335,7 +335,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb1144",
       "legiscan_url": "https://legiscan.com/PA/bill/HB1144/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:39.684Z"
+      "updated": "2026-12-15T09:27:22.239Z"
     },
     {
       "state": "PA",
@@ -363,7 +363,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb1257",
       "legiscan_url": "https://legiscan.com/PA/bill/HB1257/2025",
       "final_date": null,
-      "updated": "2026-12-14T03:12:40.159Z"
+      "updated": "2026-12-15T09:27:22.758Z"
     },
     {
       "state": "NJ",
@@ -391,7 +391,7 @@
       "state_link": "https://www.njleg.state.nj.us/bill-search/2026/S1194",
       "legiscan_url": "https://legiscan.com/NJ/bill/S1194/2026",
       "final_date": null,
-      "updated": "2026-12-14T03:12:40.850Z"
+      "updated": "2026-12-15T09:27:23.653Z"
     },
     {
       "state": "SC",
@@ -405,21 +405,14 @@
       "advocacy_url": null,
       "template_url": null,
       "chamber_target": "lower",
-      "position": "support",
-      "position_notes": "This is a standalone House bill (no Senate companion) urging Congress to pass the Major Richard Star Act (H.R. 2102 / S. 1032); it does not change state law and requires no state funding.",
       "email_subject": "Support for H. 4575 — Major Richard Star Act Resolution",
       "email_template": "Dear [LEGISLATOR_NAME],\n\nMy name is [FULL_NAME], and I am a veteran and member of [CHAPTER] of the Military Officers Association of America (MOAA) living in [CITY], [STATE]. I'm writing to ask for your support and a yes vote on H. 4575, a resolution urging Congress to pass the Major Richard Star Act (H.R. 2102 / S. 1032).\n\nThis resolution would not change state law and would not require any funding. It simply urges Congress to correct a 2004 oversight that leaves more than 50,000 medically retired combat-wounded veterans nationwide unable to receive their full earned DoD retirement pay alongside their VA disability compensation.\n\nThank you for your consideration and for your support of South Carolina's veterans.\n\nRespectfully,\n[FULL_NAME]\n[CITY], [STATE]\n[CHAPTER], MOAA",
-      "title": "Major Richard Star Act",
-      "status": 1,
-      "status_label": "Introduced",
+      "status_label": "Not found",
       "status_note": null,
-      "last_action_date": "2026-01-13",
-      "last_action": "Referred to Committee on Invitations and Memorial Resolutions",
-      "committee": "Invitations and Memorial Resolutions",
-      "state_link": "https://www.scstatehouse.gov/billsearch.php?billnumbers=4575&session=126&summary=B",
-      "legiscan_url": "https://legiscan.com/SC/bill/H4575/2025",
-      "final_date": null,
-      "updated": "2026-12-14T03:12:41.399Z"
+      "state_link": "https://www.scstatehouse.gov/sess126_2025-2026/bills/4575.htm",
+      "legiscan_url": "https://www.scstatehouse.gov/sess126_2025-2026/bills/4575.htm",
+      "error": null,
+      "updated": "2026-12-15T09:27:24.200Z"
     }
   ]
 }
