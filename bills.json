@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T05:33:28.480Z",
+  "generated": "2026-12-16T20:45:45.892Z",
   "bills": [
     {
       "state": "",
@@ -28,7 +28,7 @@
       "state_link": "https://www.congress.gov/bill/119th-congress/house-bill/2102",
       "legiscan_url": "https://www.congress.gov/bill/119th-congress/house-bill/2102",
       "final_date": null,
-      "updated": "2026-12-16T05:33:20.329Z"
+      "updated": "2026-12-16T20:45:41.736Z"
     },
     {
       "state": "MI",
@@ -56,7 +56,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5262",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5262/2025",
       "final_date": null,
-      "updated": "2026-12-16T05:33:21.263Z"
+      "updated": "2026-12-16T20:45:42.189Z"
     },
     {
       "state": "MI",
@@ -84,7 +84,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5278",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5278/2025",
       "final_date": null,
-      "updated": "2026-12-16T05:33:21.752Z"
+      "updated": "2026-12-16T20:45:42.645Z"
     },
     {
       "state": "MI",
@@ -112,7 +112,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5279",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5279/2025",
       "final_date": null,
-      "updated": "2026-12-16T05:33:22.244Z"
+      "updated": "2026-12-16T20:45:43.104Z"
     },
     {
       "state": "MI",
@@ -140,7 +140,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5280",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5280/2025",
       "final_date": null,
-      "updated": "2026-12-16T05:33:22.776Z"
+      "updated": "2026-12-16T20:45:43.561Z"
     },
     {
       "state": "MI",
@@ -168,7 +168,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5456",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5456/2025",
       "final_date": null,
-      "updated": "2026-12-16T05:33:23.297Z"
+      "updated": "2026-12-16T20:45:44.031Z"
     },
     {
       "state": "MI",
@@ -196,7 +196,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5457",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5457/2025",
       "final_date": null,
-      "updated": "2026-12-16T05:33:23.783Z"
+      "updated": "2026-12-16T20:45:44.494Z"
     },
     {
       "state": "PA",
@@ -210,21 +210,14 @@
       "advocacy_url": "https://moaa-mcoc.github.io/LAC/?bill=SB1209",
       "template_url": null,
       "chamber_target": "upper",
-      "position": "oppose",
-      "position_notes": "Bill does not require VA accreditation contrary to USC Title 38",
       "email_subject": "Opposition to SB 1209 — VA Accreditation Requirement Missing",
       "email_template": "Dear [LEGISLATOR_NAME],\n\nI am writing to express opposition to SB 1209 in its current form, which amends Title 51 (Military Affairs) of the Pennsylvania Consolidated Statutes regarding veterans’ claims assistance standards.\n\nWhile the goal of protecting veterans from predatory claims consultants is commendable, SB 1209 falls critically short by failing to require VA accreditation as a condition for providing veterans’ claims assistance. Under Title 38 of the United States Code, individuals who assist veterans with VA benefits claims are required to be accredited by the Department of Veterans Affairs. This federal accreditation standard exists precisely to ensure that those helping veterans are trained, accountable, and subject to oversight.\n\nBy omitting this requirement, SB 1209 would create a parallel state framework that is weaker than existing federal law — potentially enabling unaccredited individuals to operate under a false veneer of state legitimacy while still falling short of the federal protections veterans deserve.\n\nI urge you to amend SB 1209 to explicitly require VA accreditation under 38 USC for anyone providing veterans’ claims assistance in Pennsylvania, bringing the bill into full alignment with federal law before advancing it.\n\nThank you for your service to the people of Pennsylvania.\n\nRespectfully,\n[FULL_NAME]\n[CITY], [STATE]\n[CHAPTER], MOAA",
-      "title": "In State Veterans' Commission and Deputy Adjutant General for Veterans' Affairs, further providing for Veterans' Trust Fund; in veterans' organizations, further providing for grants to veterans' service officer programs and providing for veterans' claims assistance standards; and imposing penalties.",
-      "status": 1,
-      "status_label": "Introduced",
+      "status_label": "Not found",
       "status_note": null,
-      "last_action_date": "2026-03-18",
-      "last_action": "Re-referred to Appropriations",
-      "committee": "Appropriations",
       "state_link": "https://www.palegis.us/legislation/bills/2025/sb1209",
-      "legiscan_url": "https://legiscan.com/PA/bill/SB1209/2025",
-      "final_date": null,
-      "updated": "2026-12-16T05:33:24.610Z"
+      "legiscan_url": "https://www.palegis.us/legislation/bills/2025/sb1209",
+      "error": null,
+      "updated": "2026-12-16T20:45:44.999Z"
     },
     {
       "state": "PA",
@@ -238,21 +231,14 @@
       "advocacy_url": "https://moaa-mcoc.github.io/LAC/?bill=HB1918",
       "template_url": null,
       "chamber_target": "both",
-      "position": "support",
-      "position_notes": "",
       "email_subject": "Support for HB 1918 — Prohibiting Predatory Fees for Veterans’ Benefits Assistance",
       "email_template": "Dear [LEGISLATOR_NAME],\n\nI am writing to urge your support for HB 1918, which would amend Title 51 (Military Affairs) of the Pennsylvania Consolidated Statutes to prohibit the charging of fees for veterans’ benefits claims assistance, except as expressly permitted under federal law.\n\nVeterans often face significant challenges when applying for the benefits they have earned through their service and sacrifice. Unfortunately, their need for assistance makes them vulnerable to “claim sharks” — unaccredited individuals and organizations that charge excessive fees and engage in predatory practices to exploit veterans’ trust. These bad actors do not adhere to the professional standards required of VA-accredited representatives, leaving veterans worse off than before.\n\nHB 1918 mirrors the proposed federal GUARD VA Benefits Act and would ensure that Pennsylvania veterans can access the benefits they have rightfully earned without fear of being taken advantage of. I respectfully ask for your support in advancing this bill.\n\nThank you for your service to the people of Pennsylvania.\n\nRespectfully,\n[FULL_NAME]\n[CITY], [STATE]\n[CHAPTER], MOAA",
-      "title": "In general provisions, providing for prohibiting the receipt of compensation with regard to veterans' benefits.",
-      "status": 1,
-      "status_label": "Introduced",
+      "status_label": "Not found",
       "status_note": null,
-      "last_action_date": "2025-10-06",
-      "last_action": "Referred to Veterans Affairs & Emergency Preparedness",
-      "committee": "Veterans Affairs & Emergency Preparedness",
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb1918",
-      "legiscan_url": "https://legiscan.com/PA/bill/HB1918/2025",
-      "final_date": null,
-      "updated": "2026-12-16T05:33:25.093Z"
+      "legiscan_url": "https://www.palegis.us/legislation/bills/2025/hb1918",
+      "error": null,
+      "updated": "2026-12-16T20:45:44.999Z"
     },
     {
       "state": "PA",
@@ -266,21 +252,14 @@
       "advocacy_url": "https://moaa-mcoc.github.io/LAC/?bill=HB1177",
       "template_url": null,
       "chamber_target": "both",
-      "position": "support",
-      "position_notes": "",
       "email_subject": "Support for HB 1177 — Income Tax Relief for USPHS & NOAA Officers",
       "email_template": "Dear [LEGISLATOR_NAME],\n\nI am writing to urge your support for HB 1177, which would amend the Tax Reform Code of 1971 to extend Pennsylvania income tax relief to commissioned officers of the United States Public Health Service (USPHS) and the National Oceanic and Atmospheric Administration (NOAA) while serving on active duty or active-duty orders outside Pennsylvania.\n\nBoth USPHS and NOAA serve vital roles for our nation’s health and well-being. Their officers routinely go into harm’s way in service to our country, just as members of the Armed Forces do. Yet while Pennsylvania exempts Armed Forces income from state income tax, USPHS and NOAA officers’ income remains taxable — an inequity that HB 1177 would correct.\n\nThis is a straightforward matter of equal treatment for those who serve in uniform. I respectfully ask for your support in advancing HB 1177.\n\nThank you for your service to the people of Pennsylvania.\n\nRespectfully,\n[FULL_NAME]\n[CITY], [STATE]\n[CHAPTER], MOAA",
-      "title": "In personal income tax, further providing for classes of income.",
-      "status": 1,
-      "status_label": "Introduced",
+      "status_label": "Not found",
       "status_note": null,
-      "last_action_date": "2025-04-09",
-      "last_action": "Referred to Finance",
-      "committee": "Finance",
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb1177",
-      "legiscan_url": "https://legiscan.com/PA/bill/HB1177/2025",
-      "final_date": null,
-      "updated": "2026-12-16T05:33:25.569Z"
+      "legiscan_url": "https://www.palegis.us/legislation/bills/2025/hb1177",
+      "error": null,
+      "updated": "2026-12-16T20:45:44.999Z"
     },
     {
       "state": "PA",
@@ -294,20 +273,14 @@
       "advocacy_url": "https://moaa-mcoc.github.io/LAC/?bill=HB2439",
       "template_url": null,
       "chamber_target": "lower",
-      "position": "support",
-      "position_notes": "Submitted by Robert Gray, PA Council of Chapters. Prevents veterans service organizations from having to front money to pay service officers while waiting two months or longer, if a budget is not passed on time, for the grant to be processed and paid.",
       "email_subject": "Support for HB 2439 — Aligning Veterans Service Officer Grant Payments to the Calendar Year",
       "email_template": "Dear [LEGISLATOR_NAME],\n\nI am writing to urge your support for HB 2439, which would align the disbursement schedule of the Veterans Service Officer Grant Program to the calendar year.\n\nState veterans organizations rely on this grant program to employ service officers who help veterans across Pennsylvania file VA claims and apply for other state and federal benefits. Under current law, the payment schedule can delay funding for the January cycle by two months or longer — especially when the state budget is late — forcing these organizations to front their own money just to keep service officers on the job.\n\nHB 2439 is a simple, low-cost fix that ensures veterans service organizations receive their funding on time, without interruption to the critical claims assistance they provide. I respectfully ask for your support in advancing this bill.\n\nThank you for your service to the veterans of Pennsylvania.\n\nRespectfully,\n[FULL_NAME]\n[CITY], [STATE]\n[CHAPTER], MOAA",
-      "title": "In veterans' organizations, further providing for grants to veterans' service officer programs.",
-      "status": 1,
-      "status_label": "Introduced",
+      "status_label": "Not found",
       "status_note": null,
-      "last_action_date": "2026-04-27",
-      "last_action": "Laid on the table",
-      "state_link": "https://www.palegis.us/legislation/bills/2025/hb2439",
-      "legiscan_url": "https://legiscan.com/PA/bill/HB2439/2025",
-      "final_date": null,
-      "updated": "2026-12-16T05:33:26.057Z"
+      "state_link": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2439/PN3282",
+      "legiscan_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2439/PN3282",
+      "error": null,
+      "updated": "2026-12-16T20:45:45.000Z"
     },
     {
       "state": "PA",
@@ -321,21 +294,14 @@
       "advocacy_url": "https://moaa-mcoc.github.io/LAC/?bill=HB1144",
       "template_url": null,
       "chamber_target": "upper",
-      "position": "support",
-      "position_notes": "Submitted by Robert Gray, PA Council of Chapters. These disabled veterans are elderly and need the increase in income to provide a better standard of living.",
       "email_subject": "Support for HB 1144 — Pension Increase for Blind, Amputee, and Paralyzed Veterans",
       "email_template": "Dear [LEGISLATOR_NAME],\n\nI am writing to urge your support for HB 1144, which would increase the Pennsylvania Blind, Amputee, and Paralyzed Veterans Pension.\n\nThis pension has remained at $150 per month for more than twenty years. Over that time, inflation has significantly eroded its purchasing power, leaving many of our state's most severely disabled veterans — who are now elderly — without adequate support to maintain a decent standard of living.\n\nHB 1144 would restore meaningful value to this benefit for veterans who have given so much in service to our country. I respectfully ask for your support in advancing this bill.\n\nThank you for your service to the veterans of Pennsylvania.\n\nRespectfully,\n[FULL_NAME]\n[CITY], [STATE]\n[CHAPTER], MOAA",
-      "title": "In veterans' pensions and benefits, further providing for blind veteran's pension and for amputee and paralyzed veteran's pension.",
-      "status": 2,
-      "status_label": "Engrossed",
+      "status_label": "Not found",
       "status_note": null,
-      "last_action_date": "2025-05-22",
-      "last_action": "Referred to Veterans Affairs & Emergency Preparedness",
-      "committee": "Veterans Affairs & Emergency Preparedness",
-      "state_link": "https://www.palegis.us/legislation/bills/2025/hb1144",
-      "legiscan_url": "https://legiscan.com/PA/bill/HB1144/2025",
-      "final_date": null,
-      "updated": "2026-12-16T05:33:26.531Z"
+      "state_link": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1144/PN1659",
+      "legiscan_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1144/PN1659",
+      "error": null,
+      "updated": "2026-12-16T20:45:45.000Z"
     },
     {
       "state": "PA",
@@ -349,21 +315,14 @@
       "advocacy_url": "https://moaa-mcoc.github.io/LAC/?bill=HB1257",
       "template_url": null,
       "chamber_target": "upper",
-      "position": "support",
-      "position_notes": "Submitted by Robert Gray, PA Council of Chapters. Removes the war-service requirement to include peacetime deaths, and adds eligibility for spouses of servicemembers killed on active duty or who die of active-duty injuries, and spouses of servicemembers declared missing in action or prisoner of war.",
       "email_subject": "Support for HB 1257 — Expanding the Disabled Veterans Real Estate Tax Exemption",
       "email_template": "Dear [LEGISLATOR_NAME],\n\nI am writing to urge your support for HB 1257, which would expand Pennsylvania's Disabled Veterans Real Estate Tax Exemption Program.\n\nThis program currently exempts 100% disabled veterans from property taxes for life, with the exemption reverting to a surviving spouse upon the veteran's death. HB 1257 would remove the requirement that the disability have occurred during an armed conflict, and would extend eligibility to surviving spouses of servicemembers killed on active duty or listed as missing in action or prisoner of war.\n\nThis expansion ensures that severely disabled veterans and the families of those who gave their lives in service receive the same recognition and relief, regardless of whether their injury or loss occurred during wartime. I respectfully ask for your support in advancing this bill.\n\nThank you for your service to the veterans of Pennsylvania.\n\nRespectfully,\n[FULL_NAME]\n[CITY], [STATE]\n[CHAPTER], MOAA",
-      "title": "A Joint Resolution proposing an amendment to the Constitution of the Commonwealth of Pennsylvania, further providing for exemptions and special provisions.",
-      "status": 2,
-      "status_label": "Engrossed",
+      "status_label": "Not found",
       "status_note": null,
-      "last_action_date": "2026-03-30",
-      "last_action": "Referred to State Government",
-      "committee": "State Government",
-      "state_link": "https://www.palegis.us/legislation/bills/2025/hb1257",
-      "legiscan_url": "https://legiscan.com/PA/bill/HB1257/2025",
-      "final_date": null,
-      "updated": "2026-12-16T05:33:27.022Z"
+      "state_link": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1257/PN3060",
+      "legiscan_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1257/PN3060",
+      "error": null,
+      "updated": "2026-12-16T20:45:45.000Z"
     },
     {
       "state": "NJ",
@@ -391,7 +350,7 @@
       "state_link": "https://www.njleg.state.nj.us/bill-search/2026/S1194",
       "legiscan_url": "https://legiscan.com/NJ/bill/S1194/2026",
       "final_date": null,
-      "updated": "2026-12-16T05:33:27.930Z"
+      "updated": "2026-12-16T20:45:45.407Z"
     },
     {
       "state": "SC",
@@ -412,7 +371,7 @@
       "state_link": "https://www.scstatehouse.gov/sess126_2025-2026/bills/4575.htm",
       "legiscan_url": "https://www.scstatehouse.gov/sess126_2025-2026/bills/4575.htm",
       "error": null,
-      "updated": "2026-12-16T05:33:28.480Z"
+      "updated": "2026-12-16T20:45:45.892Z"
     }
   ]
 }
