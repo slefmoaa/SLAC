@@ -3,6 +3,17 @@
 </div>
 
 <style>
+/* Keep the tracker's Squarespace block above any neighbouring block.
+   Fluid Engine can stack another block (even an empty, invisible text
+   block) over this one, which silently swallows clicks on the state
+   pills. Lifting the containing block prevents that. */
+.fe-block:has(#sleflac-tracker) {
+  z-index: 100 !important;
+}
+.sqs-block:has(#sleflac-tracker) {
+  position: relative;
+  z-index: 100;
+}
 .sleflac-tracker {
   --navy: #1a2d4f;
   --navy-mid: #243d6b;
@@ -294,7 +305,7 @@
 .sleflac-row.priority .sleflac-take-action { background: var(--gold); }
 .sleflac-row.priority .sleflac-take-action:hover { background: #a07820; }
 
-/* Action count â€” shown under the Take Action button when clicks exist */
+/* Action count Ã¢â‚¬â€ shown under the Take Action button when clicks exist */
 .sleflac-action-count {
   font-size: 10.5px;
   font-weight: 700;
@@ -405,7 +416,7 @@
       .replace(/'/g, '&#39;');
   }
 
-  // Click counts are keyed "STATE:BILLNUMBER" (no spaces, uppercase) â€”
+  // Click counts are keyed "STATE:BILLNUMBER" (no spaces, uppercase) Ã¢â‚¬â€
   // must match the key format worker.js writes in clickKey().
   function countFor(bill, counts) {
     if (!counts || !bill.bill_number) return 0;
@@ -441,7 +452,7 @@
       ? '<a class="sleflac-take-action" href="' + escapeHtml(actionUrl) + '" target="_blank" rel="noopener">Take action &rarr;</a>'
       : '';
 
-    // Only show the count when it's > 0 â€” an empty/zero badge next to a
+    // Only show the count when it's > 0 Ã¢â‚¬â€ an empty/zero badge next to a
     // brand-new bill reads as "nobody cares" rather than "be the first."
     var clicks = countFor(bill, counts);
     var actionCountHtml = clicks > 0
@@ -592,7 +603,7 @@
   }
 
   // Bills are required for the tracker to render at all. Click counts are
-  // a nice-to-have enhancement â€” if the Worker is down or /counts errors,
+  // a nice-to-have enhancement Ã¢â‚¬â€ if the Worker is down or /counts errors,
   // fail silently and just show the tracker without counts (same as
   // before this feature existed).
   Promise.all([
