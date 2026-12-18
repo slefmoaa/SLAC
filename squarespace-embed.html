@@ -3,6 +3,17 @@
 </div>
 
 <style>
+/* Keep the tracker's Squarespace block above any neighbouring block.
+   Fluid Engine can stack another block (even an empty, invisible text
+   block) over this one, which silently swallows clicks on the state
+   pills. Lifting the containing block prevents that. */
+.fe-block:has(#sleflac-tracker) {
+  z-index: 100 !important;
+}
+.sqs-block:has(#sleflac-tracker) {
+  position: relative;
+  z-index: 100;
+}
 .sleflac-tracker {
   --navy: #1a2d4f;
   --navy-mid: #243d6b;
@@ -159,7 +170,7 @@
   border: 1px solid #d98080;
 }
 
-/* Campaign card â€” used for non-bill advocacy asks (e.g. "introduce a
+/* Campaign card Ã¢â‚¬â€ used for non-bill advocacy asks (e.g. "introduce a
    resolution") that have a template_url. Distinct from the standard
    bill row: badge pills up top instead of a bill code, and two
    side-by-side action buttons instead of one. */
@@ -492,7 +503,7 @@
   // than to each individual pill button (which DOES get destroyed and
   // recreated every time renderForState() rebuilds the inner HTML).
   // This is immune to timing issues between the click-triggered render
-  // and the separate, independent /counts-triggered re-render below â€”
+  // and the separate, independent /counts-triggered re-render below Ã¢â‚¬â€
   // there is nothing to "re-attach," since the listener never lived on
   // a pill in the first place.
   var trackerContainer = document.getElementById('sleflac-tracker');
@@ -548,7 +559,7 @@
   function deathReason(bill) {
     if (bill.status_note && bill.status_note.trim()) return bill.status_note.trim();
     if (bill.last_action) {
-      return (bill.last_action_date ? bill.last_action_date + ' â€” ' : '') + bill.last_action;
+      return (bill.last_action_date ? bill.last_action_date + ' Ã¢â‚¬â€ ' : '') + bill.last_action;
     }
     return 'This bill did not pass and is no longer active this session.';
   }
@@ -575,7 +586,7 @@
     if (metaParts.length) metaLine = '<div class="sleflac-bill-meta-line">' + metaParts.join('') + '</div>';
 
     // Once a bill is dead, there's no legislator left to lobby this
-    // session â€” drop the Take Action button and explain why instead.
+    // session Ã¢â‚¬â€ drop the Take Action button and explain why instead.
     var deadNoteHtml = isDead
       ? '<div class="sleflac-dead-note"><strong>Why it died:</strong> ' + escapeHtml(deathReason(bill)) + '</div>'
       : '';
@@ -615,7 +626,7 @@
       '</div>';
   }
 
-  // Renders a "campaign" card â€” an advocacy ask that isn't a real,
+  // Renders a "campaign" card Ã¢â‚¬â€ an advocacy ask that isn't a real,
   // trackable bill (e.g. asking legislators to introduce a resolution).
   // Distinguished by the presence of template_url. Shows pill badges
   // (PRIORITY + any custom badges) instead of a bill code, and two
@@ -678,7 +689,7 @@
     var container = document.getElementById('sleflac-tracker');
     // Nationwide campaigns (template_url set, no fixed state) render as
     // their own full card above the state selector, shown once
-    // regardless of which state is picked â€” not mixed into the
+    // regardless of which state is picked Ã¢â‚¬â€ not mixed into the
     // per-state, per-category bill list below.
     var campaignBills = allBills.filter(function (b) {
       return b.template_url && !b.state;
@@ -804,7 +815,7 @@
       console.warn('SLEFLAC tracker: failed to load bills.json', err);
     });
 
-  // Letter counts are a non-essential enhancement â€” fetched separately
+  // Letter counts are a non-essential enhancement Ã¢â‚¬â€ fetched separately
   // from bills.json, and any failure here (Worker down, slow, CORS
   // hiccup) must never block or break the main tracker render. If this
   // resolves after the initial render, re-render with counts merged in
