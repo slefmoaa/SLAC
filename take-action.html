@@ -145,6 +145,29 @@ textarea {
 
 .send-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
 .copy-feedback { font-size: 12px; color: #1a5c3a; font-weight: 600; }
+/* Webmail fallback choices */
+.webmail-choices { margin-top: 12px; padding: 10px 12px; background: var(--gold-pale); border: 1px solid var(--gold-light); border-radius: var(--radius); }
+.webmail-choices-title { font-size: 12px; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; }
+.webmail-choices-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.webmail-link { display: inline-block; padding: 6px 12px; font-size: 13px; font-weight: 600; border-radius: var(--radius); border: 1.5px solid var(--navy); background: #fff; color: var(--navy); text-decoration: none; cursor: pointer; font-family: inherit; }
+.webmail-link:hover { background: var(--navy); color: #fff; }
+/* Email help accordion */
+.email-help-wrap { margin: 1.25rem 0 0.5rem; border: 1px solid var(--gold); border-radius: 8px; overflow: hidden; }
+.email-help-toggle { width: 100%; background: #fffbf0; border: none; cursor: pointer; padding: 0.75rem 1.1rem; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; color: #7a5c00; text-align: left; gap: 8px; font-family: inherit; }
+.email-help-toggle:hover { background: #fff3cc; }
+.email-help-toggle .eh-arrow { font-size: 11px; transition: transform 0.2s; flex-shrink: 0; }
+.email-help-toggle.open .eh-arrow { transform: rotate(180deg); }
+.email-help-body { display: none; background: #fff; padding: 1rem 1.1rem 1.1rem; border-top: 1px solid #f0d87a; }
+.email-help-body.visible { display: block; }
+.eh-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+.eh-tab { padding: 5px 14px; font-size: 13px; font-weight: 600; border-radius: 20px; border: 1.5px solid #bbb; background: transparent; cursor: pointer; color: #444; transition: all 0.15s; font-family: inherit; }
+.eh-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.eh-panel { display: none; }
+.eh-panel.visible { display: block; }
+.eh-step { background: #f8f8f8; border-radius: 6px; padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; font-size: 14px; line-height: 1.6; color: #333; }
+.eh-step strong { color: #111; }
+.eh-step.success { background: #f0faf3; border-left: 3px solid #2e9e5b; }
+.eh-step.fallback { background: #fff8e1; border-left: 3px solid var(--gold); }
 
 .back-link { font-size: 13px; color: var(--navy); text-decoration: none; font-weight: 600; }
 .back-link:hover { text-decoration: underline; }
@@ -217,9 +240,56 @@ textarea {
     <label for="email-body" style="display:block; font-size:12px; font-weight:600; color:var(--gray-700); margin-bottom:4px;">Message (edit as you like)</label>
     <textarea id="email-body"></textarea>
     <div class="send-row">
-      <a class="btn" id="send-btn" href="#" target="_blank" rel="noopener">Open in email app &rarr;</a>
+      <a class="btn" id="send-btn" href="#">Open in email app &rarr;</a>
       <button class="btn secondary" id="copy-btn">Copy message</button>
       <span class="copy-feedback hidden" id="copy-feedback">Copied!</span>
+    </div>
+
+    <div class="webmail-choices hidden" id="webmail-choices">
+      <div class="webmail-choices-title">Email app didn't open? Send it from your web email instead:</div>
+      <div class="webmail-choices-row">
+        <a class="webmail-link" id="wm-gmail" href="#" target="_blank" rel="noopener" data-method="gmail">Gmail</a>
+        <a class="webmail-link" id="wm-outlook" href="#" target="_blank" rel="noopener" data-method="outlook">Outlook web</a>
+        <a class="webmail-link" id="wm-yahoo" href="#" target="_blank" rel="noopener" data-method="yahoo">Yahoo Mail</a>
+        <button class="webmail-link" type="button" id="wm-copy-address">Copy address</button>
+      </div>
+    </div>
+
+    <!-- Email help accordion -->
+    <div class="email-help-wrap">
+      <button class="email-help-toggle" type="button" id="email-help-toggle" aria-expanded="false" aria-controls="email-help-body">
+        <span>&#9888; Having trouble? &mdash; How to connect your email to the State Legislative Action Center</span>
+        <span class="eh-arrow">&#9660;</span>
+      </button>
+      <div class="email-help-body" id="email-help-body">
+        <p style="font-size:13px;color:#555;margin:0 0 0.75rem;">Click <strong>Open in email app</strong> first &mdash; it will try to open your email automatically. If nothing opens, use one of the options below.</p>
+        <div class="eh-tabs" id="eh-tabs">
+          <button class="eh-tab active" type="button" data-eh="aol">AOL Mail</button>
+          <button class="eh-tab" type="button" data-eh="yahoo">Yahoo Mail</button>
+          <button class="eh-tab" type="button" data-eh="gmail">Gmail</button>
+          <button class="eh-tab" type="button" data-eh="outlook">Outlook</button>
+        </div>
+        <div class="eh-panel visible" id="eh-aol">
+          <div class="eh-step"><strong>Easiest option &mdash;</strong> If AOL didn't open, click <strong>Copy message</strong>, go to <strong>mail.aol.com</strong>, start a new email, paste your message, then click <strong>Copy address</strong> and paste it in the To field.</div>
+          <div class="eh-step"><strong>Set up automatic opening &mdash;</strong> Go to <strong>mail.aol.com</strong> in Edge or Chrome and sign in. Look for a bar or icon asking <em>"Allow mail.aol.com to open mailto links?"</em> and click <strong>Allow</strong>.</div>
+          <div class="eh-step success"><strong>Test it &mdash;</strong> Click <strong>Open in email app</strong> again. AOL Mail should open with the message pre-filled.</div>
+        </div>
+        <div class="eh-panel" id="eh-yahoo">
+          <div class="eh-step"><strong>Easiest option &mdash;</strong> Click <strong>Yahoo Mail</strong> in the box above. Yahoo opens in your browser with the message pre-filled.</div>
+          <div class="eh-step"><strong>Set up automatic opening &mdash;</strong> Go to <strong>mail.yahoo.com</strong> in Edge or Chrome, sign in, and click <strong>Allow</strong> when asked to open mailto links.</div>
+          <div class="eh-step success"><strong>Test it &mdash;</strong> Click <strong>Open in email app</strong>. Yahoo Mail should open with the message pre-filled.</div>
+        </div>
+        <div class="eh-panel" id="eh-gmail">
+          <div class="eh-step"><strong>No setup needed &mdash;</strong> Click <strong>Gmail</strong> in the box above. Gmail opens in your browser with the message pre-filled.</div>
+          <div class="eh-step success"><strong>That is it &mdash;</strong> Review the message and click <strong>Send</strong>.</div>
+        </div>
+        <div class="eh-panel" id="eh-outlook">
+          <div class="eh-step"><strong>Outlook desktop &mdash;</strong> <strong>Open in email app</strong> should open Outlook automatically if it is installed and set as your default email program. If not, click <strong>Outlook web</strong> in the box above instead.</div>
+          <div class="eh-step"><strong>Outlook web &mdash;</strong> Click <strong>Outlook web</strong>. It opens in your browser with the message pre-filled. No setup needed.</div>
+          <div class="eh-step success"><strong>Test it &mdash;</strong> Click <strong>Outlook web</strong>, review the message, and click <strong>Send</strong>.</div>
+        </div>
+        <div class="eh-step fallback" style="margin-top:0.75rem;"><strong>Still stuck? &mdash;</strong> Click <strong>Copy address</strong>, open your email manually, start a new message, paste the address, then click <strong>Copy message</strong> and paste the body in.</div>
+      </div>
     </div>
   </div>
 
@@ -495,14 +565,33 @@ textarea {
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
     var sendBtn = document.getElementById('send-btn');
+    var choices = document.getElementById('webmail-choices');
     sendBtn.href = mailto;
+    // mailto must open in the same window; target="_blank" leaves a blank
+    // tab when no email program is registered. Only the contact form opens
+    // in a new tab.
+    sendBtn.removeAttribute('target');
+    sendBtn.removeAttribute('rel');
     if (!to) {
       sendBtn.textContent = 'No email on file — use contact form';
+      choices.classList.add('hidden');
       if (selectedLegislator && selectedLegislator.contact_url) {
         sendBtn.href = selectedLegislator.contact_url;
+        sendBtn.setAttribute('target', '_blank');
+        sendBtn.setAttribute('rel', 'noopener');
       }
     } else {
       sendBtn.textContent = 'Open in email app →';
+      var eTo = encodeURIComponent(to);
+      var eSubj = encodeURIComponent(subject);
+      var eBody = encodeURIComponent(body);
+      document.getElementById('wm-gmail').href =
+        'https://mail.google.com/mail/?view=cm&fs=1&to=' + eTo + '&su=' + eSubj + '&body=' + eBody;
+      document.getElementById('wm-outlook').href =
+        'https://outlook.office.com/mail/deeplink/compose?to=' + eTo + '&subject=' + eSubj + '&body=' + eBody;
+      document.getElementById('wm-yahoo').href =
+        'https://compose.mail.yahoo.com/?to=' + eTo + '&subject=' + eSubj + '&body=' + eBody;
+      choices.classList.remove('hidden');
     }
   }
 
@@ -546,8 +635,11 @@ textarea {
 
   // Fire-and-forget click tracking when user opens their email app.
   // Never blocks the mailto link — errors are silently swallowed.
-  document.getElementById('send-btn').addEventListener('click', function () {
-    if (!currentBill) return;
+  // Each visit counts once, whichever send method the visitor uses.
+  var trackedThisVisit = false;
+  function trackSend() {
+    if (!currentBill || trackedThisVisit) return;
+    trackedThisVisit = true;
     fetch(WORKER_URL + 'track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -556,11 +648,63 @@ textarea {
         bill_number: currentBill.bill_number,
       }),
     }).catch(function () {});
+  }
+  document.getElementById('send-btn').addEventListener('click', trackSend);
+  ['wm-gmail', 'wm-outlook', 'wm-yahoo'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', trackSend);
+  });
+
+  function copyToClipboard(text, onDone) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onDone).catch(function () { legacyCopy(text, onDone); });
+    } else {
+      legacyCopy(text, onDone);
+    }
+  }
+  function legacyCopy(text, onDone) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); onDone(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('wm-copy-address').addEventListener('click', function () {
+    var btn = this;
+    var to = selectedLegislator && selectedLegislator.email ? selectedLegislator.email : '';
+    if (!to) return;
+    copyToClipboard(to, function () {
+      btn.textContent = 'Address copied';
+      setTimeout(function () { btn.textContent = 'Copy address'; }, 2000);
+    });
+  });
+
+  document.getElementById('email-help-toggle').addEventListener('click', function () {
+    var body = document.getElementById('email-help-body');
+    var isOpen = body.classList.contains('visible');
+    body.classList.toggle('visible', !isOpen);
+    this.classList.toggle('open', !isOpen);
+    this.setAttribute('aria-expanded', String(!isOpen));
+  });
+  // Delegated listener on the tab container (survives any re-render)
+  document.getElementById('eh-tabs').addEventListener('click', function (e) {
+    var tab = e.target.closest('.eh-tab');
+    if (!tab) return;
+    var provider = tab.getAttribute('data-eh');
+    ['aol', 'yahoo', 'gmail', 'outlook'].forEach(function (p) {
+      document.getElementById('eh-' + p).classList.toggle('visible', p === provider);
+    });
+    this.querySelectorAll('.eh-tab').forEach(function (t) { t.classList.remove('active'); });
+    tab.classList.add('active');
   });
 
   document.getElementById('copy-btn').addEventListener('click', function () {
     var text = document.getElementById('email-body').value;
-    navigator.clipboard.writeText(text).then(function () {
+    copyToClipboard(text, function () {
       var fb = document.getElementById('copy-feedback');
       fb.classList.remove('hidden');
       setTimeout(function () { fb.classList.add('hidden'); }, 2000);
