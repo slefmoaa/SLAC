@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T20:46:36.778Z",
+  "generated": "2026-12-22T18:44:09.109Z",
   "bills": [
     {
       "state": "",
@@ -28,7 +28,7 @@
       "state_link": "https://www.congress.gov/bill/119th-congress/house-bill/2102",
       "legiscan_url": "https://www.congress.gov/bill/119th-congress/house-bill/2102",
       "final_date": null,
-      "updated": "2026-12-21T20:46:30.800Z"
+      "updated": "2026-12-22T18:44:07.277Z"
     },
     {
       "state": "MI",
@@ -49,7 +49,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5262",
       "legiscan_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5262",
       "error": null,
-      "updated": "2026-12-21T20:46:31.978Z"
+      "updated": "2026-12-22T18:44:07.920Z"
     },
     {
       "state": "MI",
@@ -70,7 +70,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5278",
       "legiscan_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5278",
       "error": null,
-      "updated": "2026-12-21T20:46:31.978Z"
+      "updated": "2026-12-22T18:44:07.920Z"
     },
     {
       "state": "MI",
@@ -91,7 +91,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5279",
       "legiscan_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5279",
       "error": null,
-      "updated": "2026-12-21T20:46:31.978Z"
+      "updated": "2026-12-22T18:44:07.920Z"
     },
     {
       "state": "MI",
@@ -112,7 +112,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5280",
       "legiscan_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5280",
       "error": null,
-      "updated": "2026-12-21T20:46:31.978Z"
+      "updated": "2026-12-22T18:44:07.920Z"
     },
     {
       "state": "MI",
@@ -133,7 +133,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5456",
       "legiscan_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5456",
       "error": null,
-      "updated": "2026-12-21T20:46:31.978Z"
+      "updated": "2026-12-22T18:44:07.920Z"
     },
     {
       "state": "MI",
@@ -154,7 +154,7 @@
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5457",
       "legiscan_url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5457",
       "error": null,
-      "updated": "2026-12-21T20:46:31.978Z"
+      "updated": "2026-12-22T18:44:07.920Z"
     },
     {
       "state": "PA",
@@ -175,7 +175,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/sb1209",
       "legiscan_url": "https://www.palegis.us/legislation/bills/2025/sb1209",
       "error": null,
-      "updated": "2026-12-21T20:46:32.588Z"
+      "updated": "2026-12-22T18:44:08.059Z"
     },
     {
       "state": "PA",
@@ -196,7 +196,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb1918",
       "legiscan_url": "https://www.palegis.us/legislation/bills/2025/hb1918",
       "error": null,
-      "updated": "2026-12-21T20:46:32.588Z"
+      "updated": "2026-12-22T18:44:08.059Z"
     },
     {
       "state": "PA",
@@ -217,7 +217,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/2025/hb1177",
       "legiscan_url": "https://www.palegis.us/legislation/bills/2025/hb1177",
       "error": null,
-      "updated": "2026-12-21T20:46:32.588Z"
+      "updated": "2026-12-22T18:44:08.059Z"
     },
     {
       "state": "PA",
@@ -238,7 +238,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2439/PN3282",
       "legiscan_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2439/PN3282",
       "error": null,
-      "updated": "2026-12-21T20:46:32.588Z"
+      "updated": "2026-12-22T18:44:08.059Z"
     },
     {
       "state": "PA",
@@ -259,7 +259,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1144/PN1659",
       "legiscan_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1144/PN1659",
       "error": null,
-      "updated": "2026-12-21T20:46:32.588Z"
+      "updated": "2026-12-22T18:44:08.059Z"
     },
     {
       "state": "PA",
@@ -280,7 +280,7 @@
       "state_link": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1257/PN3060",
       "legiscan_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1257/PN3060",
       "error": null,
-      "updated": "2026-12-21T20:46:32.588Z"
+      "updated": "2026-12-22T18:44:08.059Z"
     },
     {
       "state": "NJ",
@@ -308,7 +308,7 @@
       "state_link": "https://www.njleg.state.nj.us/bill-search/2026/S1194",
       "legiscan_url": "https://legiscan.com/NJ/bill/S1194/2026",
       "final_date": null,
-      "updated": "2026-12-21T20:46:35.333Z"
+      "updated": "2026-12-22T18:44:08.553Z"
     },
     {
       "state": "SC",
@@ -329,7 +329,7 @@
       "state_link": "https://www.scstatehouse.gov/sess126_2025-2026/bills/4575.htm",
       "legiscan_url": "https://www.scstatehouse.gov/sess126_2025-2026/bills/4575.htm",
       "error": null,
-      "updated": "2026-12-21T20:46:36.778Z"
+      "updated": "2026-12-22T18:44:09.108Z"
     }
   ]
 }
