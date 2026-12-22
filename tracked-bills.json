@@ -272,7 +272,8 @@
       "email_subject": "Support for H. 4575 — Major Richard Star Act Resolution",
       "email_template": "Dear [LEGISLATOR_NAME],\n\nMy name is [FULL_NAME], and I am a veteran and member of [CHAPTER] of the Military Officers Association of America (MOAA) living in [CITY], [STATE]. I'm writing to ask for your support and a yes vote on H. 4575, a resolution urging Congress to pass the Major Richard Star Act (H.R. 2102 / S. 1032).\n\nThis resolution would not change state law and would not require any funding. It simply urges Congress to correct a 2004 oversight that leaves more than 50,000 medically retired combat-wounded veterans nationwide unable to receive their full earned DoD retirement pay alongside their VA disability compensation.\n\nThank you for your consideration and for your support of South Carolina's veterans.\n\nRespectfully,\n[FULL_NAME]\n[CITY], [STATE]\n[CHAPTER], MOAA",
       "session_year_start": 2025,
-      "session_year_end": 2026
+      "session_year_end": 2026,
+      "final_date": "2026-12-22"
     }
   ]
 }
