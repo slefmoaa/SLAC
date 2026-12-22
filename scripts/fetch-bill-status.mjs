@@ -10,13 +10,11 @@
 // LegiScan API docs: https://legiscan.com/gaits/documentation/legiscan
 
 import fs from "fs/promises";
+import path from "path";
+import { pathToFileURL } from "url";
 
-const API_KEY = process.env.LEGISCAN_API_KEY;
-
-if (!API_KEY) {
-  console.error("Missing LEGISCAN_API_KEY environment variable.");
-  process.exit(1);
-}
+// Read lazily so importing this module (e.g. from unit tests) doesn't exit.
+const getApiKey = () => process.env.LEGISCAN_API_KEY;
 
 const BASE_URL = "https://api.legiscan.com/";
 const TRACKED_BILLS_FILE = "tracked-bills.json";
@@ -24,7 +22,7 @@ const OUTPUT_FILE = "bills.json";
 
 async function legiscanGet(op, params, retries = 3) {
   const url = new URL(BASE_URL);
-  url.searchParams.set("key", API_KEY);
+  url.searchParams.set("key", getApiKey());
   url.searchParams.set("op", op);
   for (const [k, v] of Object.entries(params)) {
     url.searchParams.set(k, v);
@@ -54,45 +52,212 @@ async function legiscanGet(op, params, retries = 3) {
   throw lastErr;
 }
 
-// Build a map of normalized bill_number -> bill_id for a given state's
-// current session, via getSessionList + getMasterListRaw. Also returns
+// Session resolution. The helpers below build a map of normalized
+// bill_number -> bill_id for a given state's resolved session, via
+// getSessionList + getMasterListRaw. The resolved session also tells us
 // whether that session has formally adjourned (sine_die), which LegiScan
 // reports as a first-class field on the session object — this is what
 // lets us catch bills that die by inaction (no floor vote before
 // adjournment) even though LegiScan may not have re-coded their numeric
 // `status` to 6 ("Failed / Dead") yet. See "Bill status vs. session
 // adjournment" note below simplifyBill().
-async function buildBillIdMap(state) {
-  const sessionData = await legiscanGet("getSessionList", { state });
-  const sessions = sessionData.sessions || [];
-  const currentYear = new Date().getFullYear();
+// ---------------------------------------------------------------------------
+// Session selection
+// ---------------------------------------------------------------------------
+//
+// LegiScan's getSessionList returns sessions newest-first, and it lists an
+// upcoming biennium's session (e.g. "2027-2028 Regular Session") before that
+// biennium has even begun. The original filter only checked
+// `s.year_end >= currentYear`, so once the future session appeared it matched
+// first, getMasterListRaw returned an empty list, and every tracked bill was
+// written as "Not found".
+//
+// The default now requires the session to actually cover the current year
+// (`year_start <= currentYear && year_end >= currentYear`), so it can never
+// jump ahead to a future session.
+//
+// Because a biennium's bills stay the bills of record after the biennium ends
+// (until the next session's bills are introduced), each tracked bill may also
+// pin its own session in tracked-bills.json with either:
+//   "session_id": <LegiScan session_id>
+// or
+//   "session_year_start": 2025, "session_year_end": 2026
+// A pin always wins over the default, so e.g. 2025-2026 bills keep showing
+// their final closeout statuses after Jan 1, 2027.
+function sessionHasPin(entry) {
+  if (!entry) return false;
+  if (entry.session_id !== undefined && entry.session_id !== null && entry.session_id !== "") return true;
+  return (
+    entry.session_year_start !== undefined &&
+    entry.session_year_start !== null &&
+    entry.session_year_start !== ""
+  );
+}
 
-  let session =
-    sessions.find((s) => s.session_tag === "Regular Session" && !s.special && s.year_end >= currentYear) ||
-    sessions.find((s) => s.year_end >= currentYear) ||
-    sessions[sessions.length - 1];
+function selectSession(sessions, entry = {}, currentYear = new Date().getFullYear()) {
+  const list = Array.isArray(sessions) ? sessions : [];
+  const isRegular = (s) => s.session_tag === "Regular Session" && !s.special;
+  const ys = (s) => Number(s.year_start);
+  const ye = (s) => Number(s.year_end);
 
-  if (!session) {
-    throw new Error(`No session found for state ${state}`);
+  // 1. Explicit LegiScan session_id pin
+  if (entry && entry.session_id !== undefined && entry.session_id !== null && entry.session_id !== "") {
+    const pinned = list.find((s) => Number(s.session_id) === Number(entry.session_id));
+    if (pinned) return pinned;
+    // Not in the list (e.g. very old session): still use the id directly.
+    // sine_die is unknown in that case, so treat it as not adjourned.
+    return {
+      session_id: Number(entry.session_id),
+      session_name: `session id ${entry.session_id}`,
+      sine_die: 0,
+    };
   }
 
-  console.log(
-    `  [${state}] Using session: ${session.session_name} (id ${session.session_id}, sine_die=${session.sine_die})`
+  // 2. Year-range pin
+  if (sessionHasPin(entry)) {
+    const start = Number(entry.session_year_start);
+    const end =
+      entry.session_year_end !== undefined && entry.session_year_end !== null && entry.session_year_end !== ""
+        ? Number(entry.session_year_end)
+        : null;
+    const matches = (s) => ys(s) === start && (end === null || ye(s) === end);
+    const pinned =
+      list.find((s) => isRegular(s) && matches(s)) ||
+      list.find((s) => matches(s) && !s.special) ||
+      list.find((s) => matches(s));
+    if (pinned) return pinned;
+    return null; // caller reports the pin could not be resolved
+  }
+
+  // 3. Default: the Regular Session that covers the current year
+  const covers = (s) => ys(s) <= currentYear && ye(s) >= currentYear;
+  const started = (s) => ys(s) <= currentYear;
+  return (
+    list.find((s) => isRegular(s) && covers(s)) ||
+    list.find((s) => !s.special && covers(s)) ||
+    list.find((s) => covers(s)) ||
+    // Clean fallbacks that still never pick a session that hasn't started:
+    // the most recent session that has begun, else (only if every listed
+    // session is in the future) the oldest listed session.
+    list.find((s) => isRegular(s) && started(s)) ||
+    list.find((s) => started(s)) ||
+    list[list.length - 1] ||
+    null
   );
+}
 
-  const masterData = await legiscanGet("getMasterListRaw", { id: session.session_id });
-  const masterList = masterData.masterlist || {};
-
+function masterListToMap(masterList) {
   const map = {};
-  for (const key of Object.keys(masterList)) {
+  for (const key of Object.keys(masterList || {})) {
     if (key === "session") continue;
     const entry = masterList[key];
     if (!entry || !entry.number) continue;
     const normalized = entry.number.replace(/\s+/g, "").toUpperCase();
     map[normalized] = entry.bill_id;
   }
+  return map;
+}
 
-  return { map, sineDie: !!session.sine_die, sessionName: session.session_name };
+function billKey(state, billNumber) {
+  return `${(state || "").toUpperCase()}:${(billNumber || "").replace(/\s+/g, "").toUpperCase()}`;
+}
+
+// Status labels that mean "we have no real status for this bill".
+const NO_STATUS_LABELS = new Set(["Not found", "Error", undefined, null, ""]);
+
+// Zero-match safeguard: if none of a state's tracked LegiScan bills could be
+// resolved this run (every one came back "Not found", or the state's session
+// lookup failed), keep any previously recorded valid status from the existing
+// bills.json instead of overwriting it. Previous entries that are themselves
+// "Not found"/"Error" are not preserved, so a normal lookup/update proceeds.
+// Mutates nothing; returns a new array plus the number of entries preserved.
+function applyZeroMatchSafeguard(state, stateResults, previousByKey) {
+  if (!stateResults.length) return { results: stateResults, preserved: 0 };
+  const anyResolved = stateResults.some((r) => !NO_STATUS_LABELS.has(r.status_label));
+  if (anyResolved) return { results: stateResults, preserved: 0 };
+
+  let preserved = 0;
+  const results = stateResults.map((r) => {
+    const prev = previousByKey.get(billKey(r.state, r.bill_number));
+    if (prev && !NO_STATUS_LABELS.has(prev.status_label)) {
+      preserved++;
+      return prev;
+    }
+    return r;
+  });
+
+  if (preserved > 0) {
+    console.warn(
+      `  [${state}] WARNING: none of the ${stateResults.length} tracked bill(s) resolved this run — preserving ${preserved} previously recorded status(es) from bills.json instead of overwriting them.`
+    );
+  } else {
+    console.warn(
+      `  [${state}] WARNING: none of the ${stateResults.length} tracked bill(s) resolved this run, and bills.json has no previously recorded valid status to preserve.`
+    );
+  }
+  return { results, preserved };
+}
+
+async function loadPreviousBills(file = OUTPUT_FILE) {
+  const byKey = new Map();
+  try {
+    const raw = await fs.readFile(file, "utf-8");
+    const parsed = JSON.parse(raw);
+    for (const b of parsed.bills || []) {
+      byKey.set(billKey(b.state, b.bill_number), b);
+    }
+  } catch (err) {
+    if (err.code !== "ENOENT") {
+      console.warn(`  Could not read existing ${file} for the zero-match safeguard: ${err.message}`);
+    }
+  }
+  return byKey;
+}
+
+// Per-run caches so multiple bills (and multiple sessions) in the same state
+// don't trigger redundant LegiScan calls.
+function createCaches() {
+  return { sessionLists: new Map(), masterLists: new Map() };
+}
+
+async function getSessionsForState(state, caches) {
+  if (!caches.sessionLists.has(state)) {
+    const sessionData = await legiscanGet("getSessionList", { state });
+    caches.sessionLists.set(state, sessionData.sessions || []);
+  }
+  return caches.sessionLists.get(state);
+}
+
+// Resolve the session for one tracked bill (honouring any per-bill pin) and
+// return that session's bill_number -> bill_id map plus its sine_die flag.
+async function getBillMapForEntry(state, entry, caches, currentYear = new Date().getFullYear()) {
+  const sessions = await getSessionsForState(state, caches);
+  const session = selectSession(sessions, entry, currentYear);
+
+  if (!session) {
+    if (sessionHasPin(entry)) {
+      throw new Error(
+        `Pinned session ${entry.session_id ?? `${entry.session_year_start}-${entry.session_year_end ?? ""}`} not found in LegiScan session list for state ${state}`
+      );
+    }
+    throw new Error(`No session found for state ${state}`);
+  }
+
+  const cacheKey = `${state}:${session.session_id}`;
+  if (!caches.masterLists.has(cacheKey)) {
+    console.log(
+      `  [${state}] Using session: ${session.session_name} (id ${session.session_id}, sine_die=${session.sine_die})${sessionHasPin(entry) ? " [pinned]" : ""}`
+    );
+    const masterData = await legiscanGet("getMasterListRaw", { id: session.session_id });
+    caches.masterLists.set(cacheKey, {
+      map: masterListToMap(masterData.masterlist || {}),
+      sineDie: !!session.sine_die,
+      sessionName: session.session_name,
+      sessionId: session.session_id,
+    });
+  }
+
+  return caches.masterLists.get(cacheKey);
 }
 
 async function fetchBillDetail(billId) {
@@ -254,6 +419,11 @@ function staticEntry(state, entry) {
 }
 
 async function main() {
+  if (!getApiKey()) {
+    console.error("Missing LEGISCAN_API_KEY environment variable.");
+    process.exit(1);
+  }
+
   const trackedRaw = await fs.readFile(TRACKED_BILLS_FILE, "utf-8");
   const tracked = JSON.parse(trackedRaw);
   const trackedBills = tracked.bills || [];
@@ -267,6 +437,9 @@ async function main() {
   }
 
   const results = [];
+  const caches = createCaches();
+  // Snapshot of the existing bills.json, used only by the zero-match safeguard.
+  const previousBills = await loadPreviousBills();
 
   for (const [state, entries] of Object.entries(byState)) {
     console.log(`Processing state: ${state || "(none — nationwide campaign)"} (${entries.length} bill(s))`);
@@ -288,39 +461,45 @@ async function main() {
 
     if (!legiscanEntries.length) continue;
 
-    let billIdMap = {};
-    let sessionInfo = null;
-    try {
-      const built = await buildBillIdMap(state);
-      billIdMap = built.map;
-      sessionInfo = { sineDie: built.sineDie, sessionName: built.sessionName };
-    } catch (err) {
-      console.error(`  [${state}] Failed to build bill ID map: ${err.message}`);
-      for (const entry of legiscanEntries) {
-        results.push(errorEntry(state, entry, "Error", err.message));
-      }
-      continue;
-    }
-
+    // Each bill resolves its own session (default = the session covering the
+    // current year, or the bill's optional session pin), so sine_die is
+    // evaluated against the session that bill actually belongs to. Session
+    // lists and master lists are cached per state / per (state, session).
+    const stateResults = [];
     for (const entry of legiscanEntries) {
+      let billIdMap = {};
+      let sessionInfo = null;
+      try {
+        const built = await getBillMapForEntry(state, entry, caches);
+        billIdMap = built.map;
+        sessionInfo = { sineDie: built.sineDie, sessionName: built.sessionName };
+      } catch (err) {
+        console.error(`  [${state}] Failed to build bill ID map for ${entry.bill_number}: ${err.message}`);
+        stateResults.push(errorEntry(state, entry, "Error", err.message));
+        continue;
+      }
+
       const normalized = entry.bill_number.replace(/\s+/g, "").toUpperCase();
       const billId = billIdMap[normalized];
       if (!billId) {
         console.warn(`  [${state}] Could not resolve bill_id for ${entry.bill_number}`);
-        results.push(errorEntry(state, entry, "Not found", null));
+        stateResults.push(errorEntry(state, entry, "Not found", null));
         continue;
       }
 
       try {
         console.log(`  [${state}] Fetching detail for ${entry.bill_number} (id ${billId})...`);
         const bill = await fetchBillDetail(billId);
-        results.push(simplifyBill(bill, entry, sessionInfo));
+        stateResults.push(simplifyBill(bill, entry, sessionInfo));
         await new Promise((r) => setTimeout(r, 400)); // be polite to the API
       } catch (err) {
         console.error(`  [${state}] Error fetching ${entry.bill_number}: ${err.message}`);
-        results.push(errorEntry(state, entry, "Error", err.message));
+        stateResults.push(errorEntry(state, entry, "Error", err.message));
       }
     }
+
+    const safeguarded = applyZeroMatchSafeguard(state, stateResults, previousBills);
+    results.push(...safeguarded.results);
   }
 
   // Remove bills that reached a final status more than EXPIRY_DAYS ago.
@@ -395,7 +574,26 @@ async function main() {
   console.log(`Wrote ${OUTPUT_FILE} with ${activeBills.length} bill(s)`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// Only run when executed directly (node scripts/fetch-bill-status.mjs),
+// so unit tests can import the helpers without making live API calls.
+const isDirectRun =
+  !!process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+export {
+  main,
+  selectSession,
+  sessionHasPin,
+  masterListToMap,
+  applyZeroMatchSafeguard,
+  loadPreviousBills,
+  getBillMapForEntry,
+  createCaches,
+  simplifyBill,
+};
